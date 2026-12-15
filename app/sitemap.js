@@ -19,6 +19,7 @@ export default function sitemap() {
     { url: `${SITE.url}/subcontracting`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/our-work`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE.url}/request`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE.url}/careers`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${SITE.url}/warranty`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE.url}/privacy`, changeFrequency: "yearly", priority: 0.2 },
   ];

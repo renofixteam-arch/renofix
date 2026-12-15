@@ -15,7 +15,8 @@ export function trackLead(method) {
 export default function Analytics() {
   useEffect(() => {
     function onClick(e) {
-      const a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+      // Job-application links carry data-no-lead so they don't count as leads.
+      const a = e.target.closest && e.target.closest('a[href*="wa.me"]:not([data-no-lead])');
       if (a) trackLead("whatsapp");
     }
     document.addEventListener("click", onClick, true);

@@ -72,6 +72,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/careers" className="text-sm text-slate-600 transition hover:text-amber-600 dark:text-slate-400 dark:hover:text-amber-400">
+                Careers
+              </Link>
+            </li>
+            <li>
               <LangSwitch to="ru" className="text-sm text-slate-600 transition hover:text-amber-600 dark:text-slate-400 dark:hover:text-amber-400">
                 Русский
               </LangSwitch>
