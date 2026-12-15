@@ -5,7 +5,7 @@ import { CAREER_ROLES, CAREER_WHATSAPP_TEXT } from "../../../lib/careers";
 export const metadata = {
   title: "Careers — Jobs in Renovation & MEP in Dubai",
   description:
-    "Work with RenoFix Plus in Dubai. We welcome applications from site supervisors, engineers, MEP technicians, tile masons, painters, carpenters and other skilled trades.",
+    "Work with RenoFix Plus in Dubai. We hire site supervisors, engineers, MEP technicians, tile masons, painters, carpenters and other skilled trades.",
   alternates: { canonical: `${SITE.url}/careers` },
 };
 
