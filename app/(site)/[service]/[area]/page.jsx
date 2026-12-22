@@ -11,6 +11,18 @@ export function generateStaticParams() {
   return allServiceAreaParams();
 }
 
+// Google cuts descriptions at roughly 160 characters. Use the fullest version
+// that fits, so the pricing line and warranty condition are never cut off.
+function areaMetaDescription(lead, blurb) {
+  const options = [
+    `${lead} ${blurb} Fixed, itemised pricing and a 12-month warranty (T&Cs apply).`,
+    `${lead} ${blurb} Fixed, itemised pricing.`,
+    `${lead} Fixed, itemised pricing, a free site visit and a 12-month warranty (T&Cs apply). Get an instant estimate online.`,
+    `${lead} Fixed, itemised pricing, a free site visit and a 12-month warranty (T&Cs apply).`,
+  ];
+  return options.find((d) => d.length <= 160) || options[options.length - 1];
+}
+
 export function generateMetadata({ params }) {
   const service = getService(params.service);
   const area = getArea(params.area);
@@ -20,7 +32,7 @@ export function generateMetadata({ params }) {
   // Searchers look for a "contractor" for these two; match the phrase in the title.
   const TITLE_NOUN = { landscaping: "Landscaping Contractor", "swimming-pool-construction": "Swimming Pool Contractor" };
   const title = `${TITLE_NOUN[service.slug] || service.name} in ${place}`;
-  const description = `${service.name} in ${place}. ${area.blurb} Fixed, itemised pricing and a 12-month warranty (T&Cs apply).`;
+  const description = areaMetaDescription(`${service.name} in ${place}.`, area.blurb);
   const canonical = `${SITE.url}/${service.slug}/${area.slug}`;
   return {
     title,

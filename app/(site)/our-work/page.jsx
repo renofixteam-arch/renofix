@@ -6,7 +6,7 @@ import OurWorkGallery from "../../components/OurWorkGallery";
 export const metadata = {
   title: "Our Renovation Projects in Dubai",
   description:
-    "Real apartment, villa, bathroom, kitchen, MEP, landscaping and swimming pool projects delivered across Dubai by RenoFix Plus — see the finished work and the standard we deliver.",
+    "Real apartment, villa, bathroom, kitchen, MEP, landscaping and pool projects delivered across Dubai by RenoFix Plus. See the finished work.",
   alternates: { canonical: `${SITE.url}/our-work` },
   openGraph: {
     images: [SITE.ogImage],

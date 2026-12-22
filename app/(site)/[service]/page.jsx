@@ -16,7 +16,7 @@ export function generateMetadata({ params }) {
   const title = `${service.name} in Dubai`;
   const description =
     service.metaDescription ||
-    `Professional ${service.short} in Dubai by RenoFix Plus. Fixed pricing, licensed teams and a 12-month workmanship warranty (T&Cs apply). Get an instant estimate online.`;
+    `${service.name} in Dubai by RenoFix Plus. Fixed pricing, licensed teams and a 12-month warranty (T&Cs apply). Get an instant estimate online.`;
   const canonical = `${SITE.url}/${service.slug}`;
   return {
     title,

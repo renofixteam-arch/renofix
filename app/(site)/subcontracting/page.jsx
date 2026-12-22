@@ -4,7 +4,7 @@ import { SITE } from "../../../lib/site";
 const canonical = `${SITE.url}/subcontracting`;
 const title = "MEP & Interior Fit-Out Subcontractor in Dubai";
 const description =
-  "RenoFix Plus works as a supply-and-install subcontractor for main contractors, fit-out companies, developers and property managers in Dubai — MEP, ceilings, partitions, flooring, painting and joinery for residential and commercial projects.";
+  "Supply-and-install subcontractor in Dubai for main contractors, fit-out firms and developers: MEP, ceilings, partitions, flooring, painting and joinery.";
 
 export const metadata = {
   title,

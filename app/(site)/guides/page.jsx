@@ -6,7 +6,7 @@ import { ArrowRight } from "../../components/icons";
 export const metadata = {
   title: "Renovation Guides for Dubai Homeowners",
   description:
-    "Practical guides on renovation costs, approvals and planning in Dubai — written by a working Dubai contractor. No sales pitch, just what you need to budget properly.",
+    "Practical guides on renovation costs, approvals and planning in Dubai — written by a working Dubai contractor to help you budget properly.",
   alternates: { canonical: `${SITE.url}/guides` },
   openGraph: {
     images: [SITE.ogImage],

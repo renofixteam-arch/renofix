@@ -4,7 +4,7 @@ import { SERVICES } from "../../../lib/renofix-data";
 
 const canonical = `${SITE.url}/about`;
 const description =
-  "RenoFix Plus (renofixplus.ae) is a licensed renovation, MEP and maintenance contractor in Dubai. Fixed, itemised pricing for homeowners, landlords, contractors and developers.";
+  "RenoFix Plus (renofixplus.ae) is a licensed renovation, MEP and maintenance contractor in Dubai. Fixed, itemised pricing for homeowners and developers.";
 
 export const metadata = {
   title: { absolute: "About RenoFix Plus — Renovation & MEP Contractor in Dubai" },
