@@ -3,7 +3,7 @@ import { SITE } from "../../../lib/site";
 export const metadata = {
   title: "Warranty Terms",
   description:
-    "RenoFix Plus 12-month workmanship warranty: what it covers, what it excludes and how to make a claim.",
+    "RenoFix Plus 12-month workmanship warranty (terms and conditions apply): what it covers, what it excludes and how to make a claim.",
   alternates: { canonical: `${SITE.url}/warranty` },
   robots: { index: true, follow: true },
 };
