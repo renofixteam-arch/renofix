@@ -62,8 +62,14 @@ export default function ServiceAreaPage({ params }) {
   const angle = area.angles?.[service.slug];
   const canonical = `${SITE.url}/${service.slug}/${area.slug}`;
 
-  const relatedAreas = AREAS.filter((a) => a.slug !== area.slug && serviceFitsArea(service, a)).slice(0, 6);
-  const otherServices = SERVICES.filter((s) => s.slug !== service.slug && serviceFitsArea(s, area)).slice(0, 6);
+  // The six main areas, plus the next three in the list after this one (wrapping
+  // round), so every area page gets links and not only the first six.
+  const fittingAreas = AREAS.filter((a) => serviceFitsArea(service, a));
+  const here = fittingAreas.findIndex((a) => a.slug === area.slug);
+  const areasAfter = [...fittingAreas.slice(here + 1), ...fittingAreas.slice(0, here)];
+  const mainAreas = fittingAreas.filter((a) => a.slug !== area.slug).slice(0, 6);
+  const relatedAreas = [...mainAreas, ...areasAfter.filter((a) => !mainAreas.includes(a)).slice(0, 3)];
+  const otherServices = SERVICES.filter((s) => s.slug !== service.slug && serviceFitsArea(s, area));
 
   const serviceSchema = {
     "@context": "https://schema.org",
