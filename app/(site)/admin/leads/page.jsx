@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import TruContractorBackfill from "./TruContractorBackfill";
+import { TC_BACKFILL_BEFORE, isCustomerLead } from "../../../../lib/trucontractor";
 
 function fmt(ts) {
   try {
@@ -146,6 +147,7 @@ export default function LeadsAdmin() {
                 >
                   Delete
                 </button>
+                {l.created_at < TC_BACKFILL_BEFORE && isCustomerLead(l) && <ResendToTC id={l.id} />}
                 {l.status !== "new" && (
                   <span className="text-xs text-slate-400">· {l.status}</span>
                 )}
@@ -155,5 +157,35 @@ export default function LeadsAdmin() {
         </div>
       )}
     </div>
+  );
+}
+
+// Sends one old lead to TruContractor again and shows the HTTP status it answered.
+function ResendToTC({ id }) {
+  const [result, setResult] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function send() {
+    if (!confirm("Send this lead to TruContractor? Only do this if it is missing there.")) return;
+    setBusy(true);
+    try {
+      const res = await fetch("/api/admin/leads/trucontractor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      const d = await res.json();
+      setResult(d.error ? d.error : `HTTP ${d.status}${d.status === 200 ? " (arrived)" : d.status === 429 ? " (too many, wait 10 min)" : ""}`);
+    } catch {
+      setResult("Failed to send");
+    }
+    setBusy(false);
+  }
+  return (
+    <span className="text-xs">
+      <button type="button" onClick={send} disabled={busy} className="font-medium text-emerald-700 hover:underline disabled:opacity-50 dark:text-emerald-400">
+        {busy ? "Sending…" : "Send to TruContractor"}
+      </button>
+      {result && <span className="ml-2 text-slate-500">{result}</span>}
+    </span>
   );
 }
