@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import TruContractorBackfill from "./TruContractorBackfill";
 
 function fmt(ts) {
   try {
@@ -67,6 +68,8 @@ export default function LeadsAdmin() {
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
         Requests submitted through the website form. {status && <span className="text-red-600">{status}</span>}
       </p>
+
+      <TruContractorBackfill />
 
       {leads.length === 0 ? (
         <p className="mt-8 text-sm text-slate-500">No leads yet.</p>

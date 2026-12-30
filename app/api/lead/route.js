@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { getServiceClient } from "../../../lib/supabase-admin";
 import { isValidUaePhone } from "../../../lib/phone";
+import { SITE } from "../../../lib/site";
+import { sendLeadToTruContractor } from "../../../lib/trucontractor";
 
 export async function POST(request) {
   const supabase = getServiceClient();
@@ -26,6 +28,14 @@ export async function POST(request) {
     .from("leads")
     .insert({ name, phone, service, area, message, status: "new" });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+  // Also deliver it to the TruContractor dashboard (Website leads). Awaited so
+  // the serverless function is not frozen mid-request; failures are ignored.
+  const referer = request.headers.get("referer") || "";
+  await sendLeadToTruContractor(
+    { name, phone, service, area, message },
+    { page: referer.startsWith(SITE.url) ? referer : SITE.url }
+  );
 
   return NextResponse.json({ ok: true });
 }
