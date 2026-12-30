@@ -7,13 +7,11 @@ import {
   TC_BACKFILL_BEFORE,
   isCustomerLead,
   deliverLead,
-  sendLeadToTruContractor,
 } from "../../../../../lib/trucontractor";
 
-// One-time backfill: sends customer leads saved before TC_BACKFILL_BEFORE to
-// TruContractor. GET counts them; POST sends one batch, oldest first, and
-// returns the offset of the next batch so the admin page can loop.
-const BATCH = 20;
+// Sends ONE old customer lead (saved before TC_BACKFILL_BEFORE) to TruContractor
+// by id and returns the HTTP status. The one-time bulk send is closed (it was
+// pressed twice and duplicated every lead). GET still counts the old leads.
 
 const dubaiDate = (iso) =>
   new Date(iso).toLocaleString("en-AE", { timeZone: "Asia/Dubai", dateStyle: "medium", timeStyle: "short" });
@@ -48,7 +46,7 @@ export async function POST(request) {
   if (!guard()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const supabase = getServiceClient();
   if (!supabase) return NextResponse.json({ error: "Supabase not configured" }, { status: 500 });
-  const { offset = 0, id } = await request.json().catch(() => ({}));
+  const { id } = await request.json().catch(() => ({}));
   try {
     // One lead, by id: used to resend a lead TruContractor refused (e.g. 429)
     if (id) {
@@ -60,19 +58,8 @@ export async function POST(request) {
       const r = await deliverLead(l, { page: `${SITE.url}/request`, originalDate: dubaiDate(l.created_at) });
       return NextResponse.json({ name: l.name, ...r });
     }
-    const leads = await oldLeads(supabase);
-    const batch = leads.slice(offset, offset + BATCH);
-    const results = await Promise.all(
-      batch.map((l) =>
-        sendLeadToTruContractor(l, {
-          page: `${SITE.url}/request`,
-          originalDate: dubaiDate(l.created_at),
-        })
-      )
-    );
-    const sent = results.filter(Boolean).length;
-    const next = offset + batch.length;
-    return NextResponse.json({ total: leads.length, sent, failed: batch.length - sent, next, done: next >= leads.length });
+    // Bulk send is finished; only single leads (by id) can be sent now.
+    return NextResponse.json({ error: "Bulk send is closed; send single leads by id" }, { status: 410 });
   } catch (e) {
     return NextResponse.json({ error: e.message }, { status: 500 });
   }
