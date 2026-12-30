@@ -39,6 +39,9 @@ export default function Header() {
           <Link href="/our-work" className={link}>
             Our Work
           </Link>
+          <Link href="/careers" className={link}>
+            Careers
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -99,6 +102,13 @@ export default function Header() {
               className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               Our Work
+            </Link>
+            <Link
+              href="/careers"
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+            >
+              Careers
             </Link>
             <LangSwitch
               to="ru"
