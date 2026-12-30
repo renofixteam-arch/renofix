@@ -58,6 +58,8 @@ export default function RootLayout({ children }) {
         <FloatingWhatsApp />
         <Analytics />
         <Script src="https://shinedigit.com/seo.js?k=XGpeQqC5dXL9KiHZ" strategy="afterInteractive" />
+        {/* TruContractor (business.quvera.ae) website lead capture */}
+        <Script src="https://ribdorraxxhfbfkjhpie.supabase.co/functions/v1/incoming-lead?site=b20cdbf8-40bb-4aad-b3aa-35afdd3b531d" strategy="afterInteractive" />
       </body>
     </html>
   );
