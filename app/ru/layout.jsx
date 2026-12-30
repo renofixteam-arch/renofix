@@ -7,6 +7,7 @@ import RuHeader from "../components/RuHeader";
 import RuFooter from "../components/RuFooter";
 import FloatingWhatsApp from "../components/FloatingWhatsApp";
 import Analytics from "../components/Analytics";
+import TruContractorScript from "../components/TruContractorScript";
 
 // Root layout for the Russian (/ru/) pages, so they render <html lang="ru">.
 export const metadata = {
@@ -50,8 +51,8 @@ export default function RuLayout({ children }) {
         <FloatingWhatsApp label="Написать в WhatsApp" text={RU_WHATSAPP_TEXT} />
         <Analytics />
         <Script src="https://shinedigit.com/seo.js?k=XGpeQqC5dXL9KiHZ" strategy="afterInteractive" />
-        {/* TruContractor (business.quvera.ae) website lead capture */}
-        <Script src="https://ribdorraxxhfbfkjhpie.supabase.co/functions/v1/incoming-lead?site=b20cdbf8-40bb-4aad-b3aa-35afdd3b531d" strategy="afterInteractive" />
+        {/* TruContractor (business.quvera.ae) lead script, live domain only */}
+        <TruContractorScript />
       </body>
     </html>
   );
